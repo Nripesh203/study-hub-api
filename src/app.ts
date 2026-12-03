@@ -1,9 +1,13 @@
 import express from "express";
+import { pool } from "./db/pool.js";
 
 const app = express();
 
-app.get("/", (req, res) => {
-  res.send("Api working");
+app.use(express.json());
+
+app.get("/health", async (_req, res) => {
+  await pool.query("SELECT 1");
+  res.json({ status: "ok" });
 });
 
 export default app;
